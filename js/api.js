@@ -1,4 +1,4 @@
-const API_BASE = 'https://gameszeradosapi.onrender.com';
+const API_BASE = 'https://gameszeradosapi.onrender.com/api';
 
 // ─── Token em memória ─────────────────────────────────────────────────────────
 //let _token = null;
