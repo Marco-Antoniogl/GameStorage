@@ -253,23 +253,89 @@ function openModal(gameId = null) {
   document.getElementById('modal-save-btn')?.addEventListener('click', () => saveGame(game, close));
 }
 
-// ── Salvar jogo ───────────────────────────────────────────────────────────────
+// ── Salvar jogo ──
 async function saveGame(existingGame, close) {
-  // ...
-  close();
-  state.page = 1;      // 👈 adicione isso
-  state.allGames = []; // 👈 e isso
-  loadGames();
+  console.log('saveGame chamado', existingGame);
+
+  const form = document.getElementById('game-form');
+  const valor = id => document.getElementById(id).value.trim();
+
+  const horas = valor('g-horasDeJogo');
+  const minutos = parseInt(horas.split('.')[1] ?? '0', 10);
+  if (minutos >= 60) {
+    Toast.error('Minutos não podem ser maiores que 59');
+    return;
+  }
+
+  const data = {
+    nomeGame:       valor('g-nomeGame'),
+    genero:         valor('g-genero'),
+    plataforma:     valor('g-plataforma'),
+    status:         valor('g-status'),
+    horasDeJogo:    parseFloat(horas) || 0,
+    notaGame:       parseFloat(valor('g-notaGame')) || 0,
+    dataFechamento: valor('g-dataFechamento') || null,
+    coverUrl:       valor('g-coverUrl') || null,
+  };
+
+  form.querySelectorAll('.field').forEach(f => {
+    f.classList.remove('has-error');
+    f.querySelector('.field-error')?.remove();
+  });
+
+  const errors = validateGame(data);
+  if (Object.keys(errors).length > 0) {
+    console.warn('Validação bloqueou:', errors, data);
+    for (const [key, msg] of Object.entries(errors)) {
+      const field = document.getElementById(`g-${key}`)?.closest('.field');
+      if (!field) {
+        Toast.error(msg);
+        continue;
+      }
+      field.classList.add('has-error');
+      const err = document.createElement('p');
+      err.className = 'field-error';
+      err.textContent = msg;
+      field.appendChild(err);
+    }
+    return;
+  }
+
+  try {
+    if (existingGame) {
+      await GamesAPI.update(existingGame.id, data);
+      Toast.success('Jogo atualizado com sucesso!');
+    } else {
+      await GamesAPI.create(data);
+      Toast.success('Jogo adicionado à biblioteca!');
+    }
+    close();
+    state.page = 1;
+    state.allGames = [];
+    loadGames();
+  } catch (err) {
+    console.error('Erro ao salvar:', err);
+    Toast.error(err.message ?? 'Erro ao salvar jogo.');
+  }
 }
 
-// ── Deletar jogo ──────────────────────────────────────────────────────────────
+// ── Deletar jogo ──
 async function deleteGame(id) {
-  // ...
-  await GamesAPI.delete(id);
-  Toast.info('Jogo removido.');
-  state.page = 1;      // 👈 adicione isso
-  state.allGames = []; // 👈 e isso
-  loadGames();
+  console.log('deleteGame chamado', id);
+
+  const game = state.allGames.find(g => String(g.id) === String(id));
+  if (!confirm(`Remover "${game?.nomeGame ?? 'este jogo'}" da biblioteca?`)) return;
+
+  try {
+    await GamesAPI.delete(id);
+    Toast.info('Jogo removido.');
+    state.page = 1;
+    state.allGames = [];
+    loadGames();
+  } catch (err) {
+    console.error('Erro ao remover:', err);
+    Toast.error(err.message ?? 'Erro ao remover jogo.');
+  }
 }
 
 // -- Botão de report de bug ──────────────────────────────────────────────────────────────
