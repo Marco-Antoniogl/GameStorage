@@ -255,8 +255,6 @@ function openModal(gameId = null) {
 
 // ── Salvar jogo ──
 async function saveGame(existingGame, close) {
-  console.log('saveGame chamado', existingGame);
-
   const form = document.getElementById('game-form');
   const valor = id => document.getElementById(id).value.trim();
 
@@ -321,7 +319,6 @@ async function saveGame(existingGame, close) {
 
 // ── Deletar jogo ──
 async function deleteGame(id) {
-  console.log('deleteGame chamado', id);
 
   const game = state.allGames.find(g => String(g.id) === String(id));
   if (!confirm(`Remover "${game?.nomeGame ?? 'este jogo'}" da biblioteca?`)) return;
