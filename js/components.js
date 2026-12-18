@@ -3,7 +3,7 @@
  */
 import { formatHours, formatDate, getRatingClass, getStatusEmoji, getStatusLabel } from './utils.js';
 
-const GENRES    = ['RPG','FPS','Aventura','Estratégia','Plataforma','Puzzle','Simulação','Esportes','Luta','Terror','Outro'];
+const GENRES    = ['Ação', 'Aventura', 'Battle Royale', 'Casual', 'Corrida', 'Esportes', 'Estratégia', 'FPS', 'Horror Survival', 'Luta', 'Metroidvania', 'MMORPG', 'MOBA', 'Mundo Aberto', 'Outro', 'Plataforma', 'Puzzle', 'Roguelike', 'Roguelite', 'RPG', 'Sandbox', 'Simulação', 'Sobrevivência', 'Terror', 'TPS', 'Visual Novel', 'Musical'];
 const PLATFORMS = ['PC','PlayStation 5','PlayStation 4','Xbox Series X/S','Xbox One','Nintendo Switch','Mobile','Outro'];
 const STATUSES  = [
   { value:'jogando',    label:'🎮 Jogando'    },
