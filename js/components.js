@@ -17,7 +17,7 @@ export function renderNavbar(user) {
   return `
     <nav class="navbar">
       <div class="navbar-brand">
-        <span style="font-size:1.4rem">🎮</span>
+        <img src="assets/logo.png" alt="Logo">
         <span class="navbar-brand-name">GAME<span>STORAGE</span></span>
       </div>
       <div class="navbar-user">
